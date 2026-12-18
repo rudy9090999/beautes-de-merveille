@@ -1,3 +1,7 @@
+/* BEAUTÉS DE MERVEILLE */
+
+/* BRAND COLORS */
+
 :root {
     --blush: #f7c6d9;
     --rose: #f28cab;
@@ -6,6 +10,8 @@
     --mauve: #7a4b63;
     --ink: #2b1b2f;
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -19,7 +25,7 @@ body {
     background: linear-gradient(180deg, #fffdfd, #ffeef7);
 }
 
-/* Nav */
+/* NAVIGATION */
 
 .nav {
     display: flex;
@@ -67,12 +73,14 @@ body {
     width: 100%;
 }
 
-/* Hero (Home) */
+/* HERO */
 
 .hero {
     min-height: 80vh;
-    background: radial-gradient(circle at top left, #ffe0ec, #fef6ff),
-                linear-gradient(135deg, #ffe3f0, #f7c6d9);
+    background:
+        radial-gradient(circle at top left, #ffe0ec, #fef6ff),
+        linear-gradient(135deg, #ffe3f0, #f7c6d9);
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -88,7 +96,6 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: 3rem;
     line-height: 1.1;
-    color: var(--ink);
     margin-bottom: 1rem;
 }
 
@@ -99,7 +106,7 @@ body {
     margin-bottom: 2rem;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .btn-primary {
     display: inline-block;
@@ -114,13 +121,11 @@ body {
     text-decoration: none;
     font-size: 0.85rem;
     box-shadow: 0 12px 25px rgba(199, 91, 122, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px rgba(199, 91, 122, 0.45);
 }
 
 .btn-secondary {
@@ -134,7 +139,6 @@ body {
     text-transform: uppercase;
     font-size: 0.8rem;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .btn-secondary:hover {
@@ -142,7 +146,7 @@ body {
     color: white;
 }
 
-/* Sections */
+/* SECTIONS */
 
 .section {
     padding: 5rem 8%;
@@ -171,14 +175,14 @@ body {
     color: #6a4a5b;
 }
 
-/* About section on home */
+/* ABOUT */
 
 .about {
     background: var(--cream);
     border-radius: 40px 40px 0 0;
 }
 
-/* Gallery */
+/* GALLERY */
 
 .gallery .grid {
     display: grid;
@@ -192,30 +196,26 @@ body {
     border-radius: 24px;
     padding: 1.5rem;
     box-shadow: 0 18px 40px rgba(122, 75, 99, 0.12);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    overflow: hidden;
 }
 
-.card-image {
-    height: 180px;
-    border-radius: 18px;
+.gallery-image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
     margin-bottom: 1rem;
-    background-size: cover;
-    background-position: center;
 }
 
-/* Real images */
-
-.image-1 {
-    background-image: url("images/look1.jpg");
-}
-
-.image-2 {
-    background-image: url("images/look2.jpg");
-}
-
-.image-3 {
-    background-image: url("images/look3.jpg");
+.gallery img.card-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
 }
 
 .card h3 {
@@ -225,7 +225,46 @@ body {
     color: var(--mauve);
 }
 
-/* Quotes */
+/* LIGHTBOX */
+
+#gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+#gallery-lightbox::backdrop {
+    background: rgba(43, 27, 47, 0.85);
+}
+
+#lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+#close-lightbox {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+    border: none;
+    background: var(--deep-rose);
+    color: white;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* QUOTES */
 
 .quotes {
     background: radial-gradient(circle at top, #ffe0ec, #ffeef7);
@@ -244,7 +283,7 @@ body {
     text-align: center;
 }
 
-/* About page */
+/* ABOUT PAGE */
 
 .about-hero {
     text-align: center;
@@ -297,7 +336,7 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Contact page */
+/* CONTACT PAGE */
 
 .contact-hero {
     text-align: center;
@@ -371,7 +410,7 @@ body {
     margin-top: 1rem;
 }
 
-/* Contact form */
+/* CONTACT FORM */
 
 .contact-form {
     background: #ffffffcc;
@@ -407,7 +446,17 @@ body {
     border-color: var(--deep-rose);
 }
 
-/* Footer */
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--deep-rose);
+    outline-offset: 3px;
+}
+
+/* FOOTER */
 
 .footer {
     text-align: center;
@@ -416,9 +465,10 @@ body {
     color: #6a4a5b;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
+
     .about-content,
     .contact-container {
         grid-template-columns: 1fr;
@@ -430,5 +480,46 @@ body {
 
     .section {
         padding: 3.5rem 6%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .nav {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 1.5rem 5%;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .gallery .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img.card-image {
+        height: 220px;
+    }
+
+    .contact-container,
+    .about-content {
+        padding: 2rem 5%;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
     }
 }
