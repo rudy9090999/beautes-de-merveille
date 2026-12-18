@@ -1,18 +1,86 @@
-const quotes = [
-    "“Your body is not a problem to solve. It is a story to honor.”",
-    "“You are not too much. You are exactly enough for the life you are meant to live.”",
-    "“Every curve is a line of poetry written in your favor.”",
-    "“Style is not a size; it is the way you choose to show up for yourself.”",
-    "“Softness is not weakness. It is a different kind of strength.”",
-    "“You deserve clothes that fit your body, not the other way around.”"
-];
+/* =====================================
+   BEAUTÉS DE MERVEILLE
+   Interactive Website Features
+===================================== */
 
-const quoteText = document.getElementById("quote-text");
-const newQuoteBtn = document.getElementById("new-quote-btn");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (newQuoteBtn) {
-    newQuoteBtn.addEventListener("click", () => {
-        const randomIndex = Math.floor(Math.random() * quotes.length);
-        quoteText.textContent = quotes[randomIndex];
-    });
-}
+    /* INSPIRATIONAL QUOTES */
+
+    const quotes = [
+        "Your body is not a problem to solve. It is a story to honor.",
+        "You deserve to take up space beautifully and confidently.",
+        "Elegance begins the moment you embrace who you are.",
+        "Confidence is not a size. It is a way of being.",
+        "Your beauty does not need permission to shine.",
+        "Every curve tells a story worth celebrating."
+    ];
+
+    const quoteText = document.getElementById("quote-text");
+    const quoteButton = document.getElementById("new-quote-btn");
+
+    if (quoteText && quoteButton) {
+
+        quoteButton.addEventListener("click", function () {
+
+            const currentQuote = quoteText.textContent.trim();
+
+            const availableQuotes = quotes.filter(
+                quote => quote !== currentQuote.replace(/^"|"$/g, "")
+            );
+
+            const randomIndex = Math.floor(
+                Math.random() * availableQuotes.length
+            );
+
+            quoteText.textContent =
+                '"' + availableQuotes[randomIndex] + '"';
+
+        });
+    }
+
+    /* GALLERY LIGHTBOX */
+
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const closeButton = document.getElementById("close-lightbox");
+
+    const galleryButtons = document.querySelectorAll(
+        ".gallery-image-button"
+    );
+
+    if (lightbox && lightboxImage && closeButton) {
+
+        galleryButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const image = button.querySelector("img");
+
+                if (!image) return;
+
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+
+                lightbox.showModal();
+
+            });
+
+        });
+
+        closeButton.addEventListener("click", function () {
+            lightbox.close();
+        });
+
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+
+        lightbox.addEventListener("close", function () {
+            lightboxImage.removeAttribute("src");
+        });
+    }
+
+});
