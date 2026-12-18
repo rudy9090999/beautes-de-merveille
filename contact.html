@@ -1,62 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Contact – Beautés de Merveille</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="contact-page">
 
+    <!-- Navigation -->
+
     <nav class="nav">
-        <div class="logo">Beautés de Merveille</div>
+
+        <div class="logo">
+            Beautés de Merveille
+        </div>
+
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="index.html#gallery">Gallery</a></li>
             <li><a href="contact.html" class="active">Contact</a></li>
         </ul>
+
     </nav>
 
+    <!-- Contact Introduction -->
+
     <section class="contact-hero">
-        <h1>Let’s Connect</h1>
-        <p>I’d love to hear from you — your thoughts, your journey, your story.</p>
+
+        <h1>Let's Connect</h1>
+
+        <p>
+            I'd love to hear from you,
+            your thoughts, your journey, your story.
+        </p>
+
     </section>
 
-    <section class="contact-container">
+    <!-- Main Contact Section -->
+
+    <main class="contact-container">
+
+        <!-- Founder Information -->
 
         <div class="contact-info">
-            <img src="images/founder.jpg" alt="Founder Rosalie Mengot" class="contact-photo">
+
+            <img
+                src="images/founder.jpg"
+                alt="Portrait of Rosalie Mengot"
+                class="contact-photo"
+            >
 
             <h2>Rosalie Mengot</h2>
-            <h4>Founder & Creative Director</h4>
 
-            <p>Email: <a href="mailto:mengotrosa@gmail.com">mengotrosa@gmail.com</a></p>
+            <h4>Founder &amp; Creative Director</h4>
+
+            <p>
+                Email:
+                <a href="mailto:mengotrosa@gmail.com">
+                    mengotrosa@gmail.com
+                </a>
+            </p>
 
             <p class="contact-note">
-                Whether you want to collaborate, share your experience, or simply say hello;  
+                Whether you want to collaborate,
+                share your experience, or simply say hello,
                 I welcome your message with warmth and gratitude.
             </p>
+
         </div>
 
-        <form class="contact-form">
-            <label>Name</label>
-            <input type="text" placeholder="Your name">
+        <!-- Functional Contact Form -->
 
-            <label>Email</label>
-            <input type="email" placeholder="Your email">
+        <form
+            class="contact-form"
+            action="https://formspree.io/f/mjyreavd"
+            method="POST"
+        >
 
-            <label>Message</label>
-            <textarea placeholder="Write your message here..."></textarea>
+            <h2>Send Me a Message</h2>
 
-            <button type="submit" class="btn-primary">Send Message</button>
+            <p>
+                Have a question, suggestion, or collaboration idea?
+                I'd love to hear from you!
+            </p>
+
+            <!-- Name -->
+
+            <label for="contact-name">
+                Your Name
+            </label>
+
+            <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+
+            <!-- Email -->
+
+            <label for="contact-email">
+                Your Email Address
+            </label>
+
+            <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+            >
+
+            <!-- Message -->
+
+            <label for="contact-message">
+                Your Message
+            </label>
+
+            <textarea
+                id="contact-message"
+                name="message"
+                rows="6"
+                placeholder="Write your message here..."
+                required
+            ></textarea>
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="btn-primary">
+                Send Message
+            </button>
+
         </form>
 
-    </section>
+    </main>
+
+    <!-- Footer -->
 
     <footer class="footer">
-        <p>© 2026 Beautés de Merveille · Designed with intention and love</p>
+
+        <p>
+            © 2026 Beautés de Merveille
+            · Designed with intention and love
+        </p>
+
     </footer>
 
 </body>
